@@ -22,7 +22,7 @@ import org.ruscayn.vocarunner.common.adapter.out.persistence.JpaConfig;
 import org.ruscayn.vocarunner.exam.domain.Exam;
 import org.ruscayn.vocarunner.exam.domain.ExamStatus;
 import org.ruscayn.vocarunner.exam.domain.Examinee;
-import org.ruscayn.vocarunner.exam.domain.WrongAnswer;
+import org.ruscayn.vocarunner.exam.domain.WrongQuestion;
 import org.ruscayn.vocarunner.support.TestPostgres;
 import org.ruscayn.vocarunner.word.domain.Level;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -125,11 +125,11 @@ class ExamPersistenceAdapterTest {
             assertThat(loaded.getGradingResult().correctCount()).isEqualTo(2);
             assertThat(loaded.getGradingResult().score()).isEqualTo(50);
             assertThat(loaded.getTime().submittedAt()).isEqualTo(NOW.plusSeconds(30));
-            List<WrongAnswer> wrongAnswers = loaded.getWrongAnswers();
-            assertThat(wrongAnswers).extracting(WrongAnswer::no).containsExactly(2, 4);
-            assertThat(wrongAnswers.get(0).selectedOptionId()).isEqualTo(
+            List<WrongQuestion> wrongQuestions = loaded.getWrongQuestions();
+            assertThat(wrongQuestions).extracting(WrongQuestion::no).containsExactly(2, 4);
+            assertThat(wrongQuestions.get(0).selectedOptionId()).isEqualTo(
                     exam.getQuestions().optionIds(2).get(incorrectOptionNo(2) - 1));
-            assertThat(wrongAnswers.get(1).isTimeout()).isTrue();
+            assertThat(wrongQuestions.get(1).isTimeout()).isTrue();
         }
 
         @Test

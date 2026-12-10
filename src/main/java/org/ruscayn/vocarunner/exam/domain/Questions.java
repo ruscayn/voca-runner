@@ -71,10 +71,10 @@ public final class Questions {
         return selected.isSelected(no) && selected.optionNo(no) == answerOptionNo(no);
     }
 
-    List<WrongAnswer> findWrongAnswers(SelectedOptions selected) {
+    List<WrongQuestion> findWrongQuestions(SelectedOptions selected) {
         return IntStream.rangeClosed(1, getQuestionCount())
                 .filter(no -> !isCorrect(no, selected))
-                .mapToObj(no -> new WrongAnswer(no, answerOptionId(no), selectedOptionId(no, selected)))
+                .mapToObj(no -> new WrongQuestion(no, answerOptionId(no), selectedOptionId(no, selected)))
                 .toList();
     }
 

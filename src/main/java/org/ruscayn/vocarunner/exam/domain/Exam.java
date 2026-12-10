@@ -110,8 +110,8 @@ public class Exam {
         }
     }
 
-    public List<WrongAnswer> getWrongAnswers() {
-        return questions.findWrongAnswers(selectedOptions);
+    public List<WrongQuestion> getWrongQuestions() {
+        return questions.findWrongQuestions(selectedOptions);
     }
 
 }

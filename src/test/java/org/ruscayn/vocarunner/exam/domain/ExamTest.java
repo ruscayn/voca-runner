@@ -134,11 +134,11 @@ class ExamTest {
             assertThat(exam.getGradingResult().score()).isEqualTo(25);
             assertThat(exam.getTime().submittedAt()).isEqualTo(NOW.plusSeconds(30));
 
-            List<WrongAnswer> wrongAnswers = exam.getWrongAnswers();
-            assertThat(wrongAnswers).extracting(WrongAnswer::no).containsExactly(2, 3, 4);
-            assertThat(wrongAnswers.get(0).selectedOptionId())
+            List<WrongQuestion> wrongQuestions = exam.getWrongQuestions();
+            assertThat(wrongQuestions).extracting(WrongQuestion::no).containsExactly(2, 3, 4);
+            assertThat(wrongQuestions.get(0).selectedOptionId())
                     .isEqualTo(exam.getQuestions().optionIds(2).get(incorrectOptionNo(2) - 1));
-            assertThat(wrongAnswers).extracting(WrongAnswer::isTimeout).containsExactly(false, true, true);
+            assertThat(wrongQuestions).extracting(WrongQuestion::isTimeout).containsExactly(false, true, true);
         }
 
         @Test
